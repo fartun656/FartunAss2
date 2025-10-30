@@ -1,0 +1,82 @@
+import pandas as pd
+fartun = pd.read_csv('/content/dft-road-casualty-statistics-casualty-provisional-mid-year-unvalidated-2023.csv')
+print("Shape of the dataset:", fartun.shape)
+fartun.head(20)
+
+import pandas as pd
+fartun = pd.read_csv('/content/dft-road-casualty-statistics-casualty-provisional-mid-year-unvalidated-2023.csv')
+data=fartun.loc[:,['vehicle_reference','casualty_class']]
+data.head(20)
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+fartun = pd.read_csv('/content/dft-road-casualty-statistics-casualty-provisional-mid-year-unvalidated-2023.csv')
+x=pd.DataFrame(data['vehicle_reference'])
+y=pd.DataFrame(data['casualty_class'])
+X_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=1)
+print(X_train.shape)
+print(X_test.shape)
+print(y_train.shape)
+print(y_test.shape)
+
+from sklearn.linear_model import LinearRegression
+regressor=LinearRegression()
+regressor.fit(X_train,y_train)
+print(regressor.intercept_)
+print(regressor.coef_)
+
+y_pred = regressor.predict(X_test)
+y_pred
+
+from sklearn import metrics
+import numpy as np
+# Assuming y_test and y_pred are NumPy arrays or Pandas Series
+mae = metrics.mean_absolute_error(y_test, y_pred)
+mse = metrics.mean_squared_error(y_test, y_pred)
+rmse = np.sqrt(mse) # RMSE is the square root of MSE
+print("Mean Absolute Error (MAE):", mae)
+print("Mean Squared Error (MSE):", mse)
+print("Root Mean Squared Error (RMSE):", rmse)
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+# Load the data
+fartun = pd.read_csv('/content/dft-road-casualty-statistics-casualty-provisional-mid-year-unvalidated-2023.csv')
+# Extract the independent variable (X) and dependent variable (y)
+X = fartun[['vehicle_reference']]
+y = fartun['casualty_class']
+# Create and fit a linear regression model
+regressor = LinearRegression()
+regressor.fit(X, y)
+# Plot the data points
+fartun.plot(x='vehicle_reference', y='casualty_class', style='o', label='Data Points')
+# Overlay the regression line
+plt.plot(X, regressor.predict(X), color='green', linewidth=2, label='Regression Line')
+plt.xlabel('vehicle_reference')
+plt.ylabel('casualty_class')
+plt.legend()
+plt.show()
+
+import joblib
+import pickle # Import the pickle module
+from sklearn.linear_model import LinearRegression
+# Train your linear regression model
+model = LinearRegression()
+model.fit(x, y) # Replace X and y with your training data
+# Save the trained model to a file using joblib
+joblib.dump(model, 'linear_regression_model.pkl')
+
+import joblib
+import numpy as np
+import pandas as pd
+# Sample X values for prediction
+new_X = np.array([9.8, 7, 8, 9, 10]).reshape(-1, 1) # Reshape to a 2D array
+# Load the trained model
+model = joblib.load('linear_regression_model.pkl') # Load your trained model here
+# Make predictions on the new X values
+predictions = model.predict(new_X)
+# Create a DataFrame with one-dimensional arrays
+new_data = pd.DataFrame({'X': new_X.flatten(), 'Predicted_Y': predictions.flatten()})
+# Display the new_data DataFrame with the X values and the predicted Y values
+print(new_data)
